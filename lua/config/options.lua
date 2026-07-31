@@ -9,3 +9,7 @@
 vim.opt.title = true
 vim.opt.titlestring = "%{fnamemodify(getcwd(), ':t')}"
   .. "%{get(g:, 'gitsigns_head', '') == '' ? '' : ' [' . g:gitsigns_head . ']'}"
+
+-- LazyVim fills diff gaps with `╱`, which crosshatches whole regions. Blank
+-- gaps read like WebStorm's, where absent lines are just absent.
+vim.opt.fillchars:append({ diff = " " })

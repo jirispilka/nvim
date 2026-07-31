@@ -194,8 +194,11 @@ return {
         hl.GitSignsDelete = { fg = p.del }
         hl.DiffAdd        = { bg = p.diff_add }
         hl.DiffChange     = { bg = "#1f2b3d" }
-        hl.DiffDelete     = { bg = p.diff_del }
         hl.DiffText       = { bg = "#33502f" }
+        -- ponytail: DiffDelete only ever paints *filler* lines — the gap where the
+        -- other pane has lines this one doesn't. Nothing was deleted here, so a
+        -- loud pink block is a lie. fg = bg hides the `fillchars` diff glyphs.
+        hl.DiffDelete     = { bg = p.cursorline, fg = p.cursorline }
         hl.DiagnosticError = { fg = p.error }
         hl.DiagnosticWarn  = { fg = p.warn }
         hl.DiagnosticHint  = { fg = p.hint }
